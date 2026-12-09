@@ -353,7 +353,9 @@ nav.querySelectorAll('.links a,.nav>.pri').forEach(a=>a.addEventListener('click'
 const form=document.getElementById('form'),ok=document.getElementById('ok');
 form.addEventListener('submit',e=>{e.preventDefault();const em=form.email.value.trim();
  if(!/^\S+@\S+\.\S+$/.test(em)){ok.style.color='#d9534f';ok.textContent='請輸入有效的 Email。';form.email.focus();return}
- ok.style.color='';ok.textContent='已記下，此示意頁面尚未連接寄送服務。';form.reset()});
+ ok.style.color='';ok.textContent='已收到！正在帶你前往小m總管…';
+ const btn=form.querySelector('button[type="submit"]');if(btn)btn.disabled=true;
+ setTimeout(()=>{location.href='https://script.google.com/macros/s/AKfycbwL1paMIVwuXLBYoFn3nP3xxmL6zZdV8UQG7N4ho4tygMd3Mn8PuVZ1D5Cf27Sqhgbw/exec'},800)});
 }
 </script>
 </body>
