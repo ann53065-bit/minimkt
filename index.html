@@ -293,6 +293,7 @@ footer{padding-top:30px;padding-bottom:40px}
         <input id="email" name="email" type="email" placeholder="name@company.com" autocomplete="email" required>
         <label for="co">公司或品牌名稱</label>
         <input id="co" name="co" type="text" placeholder="例如：小日子烘焙" autocomplete="organization">
+        <input name="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn pri" type="submit">免費試用一個月</button>
         <p class="ok" id="ok" role="status"></p>
       </form>
@@ -355,7 +356,10 @@ form.addEventListener('submit',e=>{e.preventDefault();const em=form.email.value.
  if(!/^\S+@\S+\.\S+$/.test(em)){ok.style.color='#d9534f';ok.textContent='請輸入有效的 Email。';form.email.focus();return}
  ok.style.color='';ok.textContent='已收到！正在帶你前往小m總管…';
  const btn=form.querySelector('button[type="submit"]');if(btn)btn.disabled=true;
- setTimeout(()=>{location.href='https://script.google.com/macros/s/AKfycbwL1paMIVwuXLBYoFn3nP3xxmL6zZdV8UQG7N4ho4tygMd3Mn8PuVZ1D5Cf27Sqhgbw/exec'},800)});
+ const go=()=>{location.href='https://script.google.com/macros/s/AKfycbwL1paMIVwuXLBYoFn3nP3xxmL6zZdV8UQG7N4ho4tygMd3Mn8PuVZ1D5Cf27Sqhgbw/exec'};
+ const q=new URLSearchParams({lead:'1',email:em,co:form.co.value.trim(),src:'官網',hp:form.hp?form.hp.value:''});
+ const save=fetch('https://script.google.com/macros/s/AKfycbyQv40cZ911pARVqrynIGnEAcj-H7dgDQBnP3FiZwFILhHZHwh1aQJdLN9EsTcqlugV/exec?'+q,{mode:'no-cors'}).catch(()=>{});
+ Promise.race([save,new Promise(r=>setTimeout(r,2500))]).then(()=>setTimeout(go,400))});
 }
 </script>
 </body>
