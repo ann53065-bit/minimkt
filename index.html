@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小m總管</title>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="dns-prefetch" href="https://script.googleusercontent.com">
 <meta name="claude:search" content="小m總管的品牌官網：一個為中小企業整合廣告分析、社群數據、排程發文、LINE 回覆、抽獎與市場情報的行銷工作台。頁面以藍紫漸層與液態玻璃（liquid glass）質感呈現，包含產品功能、使用流程、整合平台、一個月免費試用、常見問題與聯絡區塊，桌機與手機皆可瀏覽。類似 SaaS 行銷軟體的產品形象網站或 landing page。">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -356,10 +359,10 @@ form.addEventListener('submit',e=>{e.preventDefault();const em=form.email.value.
  if(!/^\S+@\S+\.\S+$/.test(em)){ok.style.color='#d9534f';ok.textContent='請輸入有效的 Email。';form.email.focus();return}
  ok.style.color='';ok.textContent='已收到！正在帶你前往小m總管…';
  const btn=form.querySelector('button[type="submit"]');if(btn)btn.disabled=true;
- const go=()=>{location.href='https://script.google.com/macros/s/AKfycbwL1paMIVwuXLBYoFn3nP3xxmL6zZdV8UQG7N4ho4tygMd3Mn8PuVZ1D5Cf27Sqhgbw/exec'};
+ const go=()=>{location.href='https://script.google.com/macros/s/AKfycbwL1paMIVwuXLBYoFn3nP3xxmL6zZdV8UQG7N4ho4tygMd3Mn8PuVZ1D5Cf27Sqhgbw/exec?from=web'};
  const q=new URLSearchParams({lead:'1',email:em,co:form.co.value.trim(),src:'官網',hp:form.hp?form.hp.value:''});
- const save=fetch('https://script.google.com/macros/s/AKfycbyQv40cZ911pARVqrynIGnEAcj-H7dgDQBnP3FiZwFILhHZHwh1aQJdLN9EsTcqlugV/exec?'+q,{mode:'no-cors'}).catch(()=>{});
- Promise.race([save,new Promise(r=>setTimeout(r,2500))]).then(()=>setTimeout(go,400))});
+ const save=fetch('https://script.google.com/macros/s/AKfycbyQv40cZ911pARVqrynIGnEAcj-H7dgDQBnP3FiZwFILhHZHwh1aQJdLN9EsTcqlugV/exec?'+q,{mode:'no-cors',keepalive:true}).catch(()=>{});
+ Promise.race([save,new Promise(r=>setTimeout(r,600))]).then(go)});
 }
 </script>
 </body>
