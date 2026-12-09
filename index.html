@@ -92,7 +92,28 @@ header{position:sticky;top:12px;z-index:20;padding-inline:max(3vw,12px)}
 .chart header span{color:var(--mute)}
 .fig{position:relative;height:190px;margin-top:8px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
-.todo{padding:16px 18px;border-radius:20px;background:linear-gradient(160deg,rgba(255,138,120,.22),rgba(123,97,255,.14));box-shadow:inset 0 1px 0 var(--edge);font-size:14px}
+.todo{grid-column:span 2;padding:16px 18px;border-radius:20px;background:var(--glass2);box-shadow:inset 0 1px 0 var(--edge);font-size:14px}
+.ti{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed rgba(120,110,150,.22)}
+.ti:first-of-type{border-top:0}
+.ti i{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;font-size:13px;background:rgba(255,138,120,.14)}
+.ti b{display:block;font-size:13.5px}.ti small{display:block;font-size:12px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti div{min-width:0}
+.watch{grid-column:span 2;padding:16px 18px;border-radius:20px;background:linear-gradient(160deg,rgba(255,138,120,.22),rgba(255,180,160,.12));box-shadow:inset 0 1px 0 var(--edge);font-size:14px}
+.watch small{font-size:12px;font-weight:700;color:var(--mute)}
+.watch h4{margin:4px 0 10px;font-size:18px}
+.wa{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;margin-top:7px;border-radius:12px;background:rgba(255,255,255,.75);font-size:13px}
+.wa b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wa em{font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:#FDE3DE;color:#C8432F;flex-shrink:0}
+.wbtn{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:99px;background:#ff8a78;color:#fff;font-weight:800;font-size:13px}
+.mhero{grid-column:1/-1;padding:16px 20px;border-radius:20px;background:linear-gradient(120deg,rgba(255,200,190,.55),rgba(255,225,235,.45));box-shadow:inset 0 1px 0 var(--edge)}
+.mhero small{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.mhero strong{display:block;font:900 24px/1.25 "Plus Jakarta Sans",sans-serif;margin:2px 0}
+.mhero span{font-size:13px;color:var(--mute)}
+.kpi span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.kpi strong em{font-size:12px}
+.kpi .ok{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:#E3F5EC;color:#1F7A4D;margin-left:4px}
+.blogo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(140deg,#ff8a78,#ff6b5a);flex-shrink:0}
+.bname{display:flex;flex-direction:column;line-height:1.2}.bname em{font-style:normal;font-size:11px;font-weight:500;color:var(--mute)}
 .todo h4{margin:0 0 8px;font-size:15px}
 .todo li{margin:6px 0}
 .todo ul{margin:0;padding-left:18px}
@@ -161,7 +182,7 @@ footer{padding-top:30px;padding-bottom:40px}
 @media (max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.who{grid-template-columns:repeat(2,minmax(0,1fr))}.f1{left:-10px;top:auto;bottom:-30px}.f2{display:none}}
 @media (max-width:860px){.links,.nav>.pri{display:none}.menu{display:block}.nav.open{flex-wrap:wrap;border-radius:28px}.nav.open .links{display:flex;flex-direction:column;width:100%;order:3;padding-bottom:6px}.nav.open>.pri{display:inline-flex;order:4;width:100%;margin-bottom:6px}
 .split,.close{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}}
-@media (max-width:600px){.main{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{grid-column:1/-1}.todo{grid-column:1/-1}.kpi:nth-child(n+3){display:none}.fig{height:150px}.app{padding:10px;gap:10px}.f1{position:relative;left:auto;bottom:auto;margin:-18px auto 0;max-width:92%}
+@media (max-width:600px){.main{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{grid-column:1/-1}.todo{grid-column:1/-1}.watch{grid-column:1/-1}.kpi:nth-child(n+4){display:none}.fig{height:150px}.app{padding:10px;gap:10px}.f1{position:relative;left:auto;bottom:auto;margin:-18px auto 0;max-width:92%}
 .pain{grid-template-columns:minmax(0,1fr);gap:4px}.pain .tag{justify-self:start}.pain .ar{display:none}.who{grid-template-columns:minmax(0,1fr)}.hero{text-align:left}.cta{justify-content:flex-start}.hero .lead{margin-left:0}.cta .btn{flex:1}}
 </style>
 </head>
@@ -189,31 +210,42 @@ footer{padding-top:30px;padding-bottom:40px}
     <div class="stage">
       <div class="app glass">
         <aside class="side">
-          <b><img src="assets/logo.png" alt="">行銷工作台</b>
+          <b><span class="blogo">Q</span><span class="bname">軟軟糖<em>行銷工作台 V3</em></span></b>
           <small>廣告成效</small>
           <span class="on" style="--c:#ff8a78"><i></i>今日總覽</span>
-          <span style="--c:#7b61ff"><i></i>廣告分析</span>
+          <span style="--c:#ff9fb8"><i></i>廣告分析</span>
           <small>社群經營工具</small>
-          <span style="--c:#4f8bff"><i></i>社群數據</span>
+          <span style="--c:#7cc4f2"><i></i>社群數據</span>
           <span style="--c:#f5b740"><i></i>排程發文</span>
-          <span style="--c:#2fc28a"><i></i>LINE 回覆</span>
-          <span style="--c:#a88bff"><i></i>活動抽獎</span>
-          <span style="--c:#ff8a78"><i></i>卡片製作</span>
-          <span style="--c:#4f8bff"><i></i>問卷生成</span>
-          <span style="--c:#c5c3ff"><i></i>市場情報</span>
+          <span style="--c:#6fd3a8"><i></i>LINE 回覆</span>
+          <span style="--c:#b9a2f0"><i></i>活動抽獎</span>
+          <span style="--c:#ff9a7a"><i></i>卡片製作</span>
+          <span style="--c:#5bb8ef"><i></i>問卷生成</span>
+          <span style="--c:#f08aa8"><i></i>市場情報</span>
+          <small>設定</small>
+          <span style="--c:#9bd36a"><i></i>品牌檔案</span>
+          <span style="--c:#ffb59a"><i></i>連線設定</span>
         </aside>
         <div class="main">
-          <div class="kpi"><small>本週廣告花費</small><strong>NT$xx,xxx</strong><em>預算內</em></div>
-          <div class="kpi"><small>本週 ROAS</small><strong>5.86x</strong><em>▲ 0.4</em></div>
-          <div class="kpi"><small>近 30 天貼文</small><strong>15 則</strong><em>互動 ▲ 18%</em></div>
-          <div class="kpi"><small>LINE 自動回覆</small><strong>128 則</strong><em>今日已處理</em></div>
-          <div class="chart">
-            <header><b>近 14 天廣告收益與花費</b><span>收益 ／ 花費</span></header>
-            <div class="fig" id="fig"></div>
-          </div>
+          <div class="mhero"><small>12月9日星期三</small><strong>軟軟糖</strong><span>想事情時，嚼一顆。</span></div>
+          <div class="kpi"><small>廣告花費</small><strong>NT$xx,xxx <em>+12%</em></strong><span>12/2 – 12/8・比上期</span></div>
+          <div class="kpi"><small>ROAS</small><strong>5.37x</strong><span>目標 5 <b class="ok">達標 ✓</b></span></div>
+          <div class="kpi"><small>待回覆 LINE</small><strong>2</strong><span>位顧客等你回覆</span></div>
+          <div class="kpi"><small>本週排程貼文</small><strong>3</strong><span>今天有 1 篇</span></div>
           <div class="todo">
-            <h4>今天要注意</h4>
-            <ul><li>2 則廣告素材疲乏，建議換圖</li><li>關鍵字廣告 CPC 偏高，先暫停</li><li>週五抽獎活動待開獎</li></ul>
+            <h4>✅ 今天要做的事</h4>
+            <div class="ti"><i>⛔</i><div><b>3 支廣告建議先暫停</b><small>紅心芭樂新口味(影片)、交換禮物貼文(輪播)</small></div></div>
+            <div class="ti"><i>🛠</i><div><b>4 支廣告需要調整（換素材、頁面或價格）</b><small>芒果軟糖開箱(短影音)（換素材）</small></div></div>
+            <div class="ti"><i>⚡</i><div><b>2 支廣告最新一天突然變差</b><small>LINE｜聖誕禮盒LAP(圖文) ROAS 4.9 → 2.5</small></div></div>
+            <div class="ti"><i>💬</i><div><b>2 位顧客的 LINE 訊息還沒回</b><small>到 LINE 回覆處理</small></div></div>
+          </div>
+          <div class="watch">
+            <small>廣告今天要注意</small>
+            <h4>7 支廣告需要處理</h4>
+            <div class="wa"><b>紅心芭樂新口味(影片)</b><em>先暫停</em></div>
+            <div class="wa"><b>芒果軟糖開箱(短影音)</b><em>換素材</em></div>
+            <div class="wa"><b>交換禮物不踩雷(輪播)</b><em>檢查價格／結帳</em></div>
+            <span class="wbtn">看廣告分析</span>
           </div>
         </div>
       </div>
@@ -335,7 +367,7 @@ const rev=[118,126,121,140,152,148,166,171,163,182,196,190,208,217];
 const cost=[24,25,24,26,27,26,28,28,27,29,30,30,31,31];
 const fig=document.getElementById('fig');
 const draw=()=>{
- const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+ if(!fig)return;const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
  const pl=6,pr=6,pt=18,pb=22,max=240,n=rev.length;
  const x=i=>pl+i*(W-pl-pr)/(n-1),y=v=>pt+(H-pt-pb)*(1-v/max);
  const line=a=>a.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
@@ -348,7 +380,7 @@ const draw=()=>{
  <circle cx="${x(n-1)}" cy="${y(rev[n-1])}" r="6" fill="#fff" stroke="#6b6cff" stroke-width="3"/>
  <text x="${x(n-1)-10}" y="${y(rev[n-1])-4}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--glass2);stroke-width:4px">NT$xx,xxx</text>${days}</svg>`;
 };
-const ro=new ResizeObserver(draw);ro.observe(fig);
+if(fig){const ro=new ResizeObserver(draw);ro.observe(fig);}
 
 const nav=document.getElementById('nav'),menu=document.getElementById('menu');
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'✕':'☰'});
