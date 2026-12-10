@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隱私權政策｜小m總管</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5ff,#0b0c22);--ink:light-dark(#141634,#eef0ff);--mute:light-dark(#545a80,#aab0d8);
+--blue:#4f8bff;--vio:#7b61ff;--coral:#ff8a78;
+--glass:light-dark(rgba(255,255,255,.62),rgba(30,32,72,.55));
+--edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.18));
+--line:light-dark(rgba(40,50,120,.12),rgba(255,255,255,.1));
+--shade:light-dark(rgba(60,60,160,.14),rgba(0,0,0,.45))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans TC","Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--vio)}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;opacity:.5}
+.o1{width:60vmax;height:60vmax;left:-20vmax;top:-24vmax;background:radial-gradient(circle,#4f8bff 0,rgba(79,139,255,0) 66%)}
+.o2{width:50vmax;height:50vmax;right:-20vmax;top:10vmax;background:radial-gradient(circle,#7b61ff 0,rgba(123,97,255,0) 66%)}
+header{max-width:880px;margin:0 auto;padding:24px 20px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:19px}
+.brand img{width:36px;height:36px;border-radius:10px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.card{background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:28px;box-shadow:inset 0 1px 0 var(--edge),0 20px 50px var(--shade);padding:clamp(24px,5vw,48px)}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 6px;font-weight:900;letter-spacing:-.02em}
+.date{color:var(--mute);font-size:14px;margin:0 0 24px}
+h2{font-size:21px;margin:34px 0 10px;font-weight:900}
+p,li{color:var(--ink)}
+.mute{color:var(--mute)}
+ul{padding-left:1.3em;margin:8px 0}
+li{margin:4px 0}
+.hl{border-left:4px solid var(--coral);padding:12px 16px;border-radius:12px;background:light-dark(rgba(255,138,120,.08),rgba(255,138,120,.12));margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;white-space:nowrap}
+footer{max-width:880px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="sky"><div class="orb o1"></div><div class="orb o2"></div></div>
+<header><a class="brand" href="./"><img src="assets/logo.png" alt="">小m總管</a></header>
+<main>
+<article class="card">
+<h1>隱私權政策</h1>
+<p class="date">最後更新：2026 年 12 月 11 日</p>
+
+<p>小m總管是一套給中小企業使用的品牌行銷工作台，建置在 Google Apps Script 上。這份說明告訴你：你的資料存在哪裡、我們看得到什麼、看不到什麼，以及我們為什麼需要你授權 Google 權限。</p>
+
+<div class="hl"><b>一句話重點：</b>你的品牌資料存在<b>你自己的 Google 雲端硬碟</b>，擁有者是你；你填寫的連線金鑰也存在你自己的檔案裡，小m總管團隊沒有存取權。</div>
+
+<h2>1. 你的資料存在哪裡</h2>
+<ul>
+<li><b>品牌資料庫：</b>建立品牌時，系統會用你的 Google 帳號，在你的雲端硬碟建立一份「小m總管｜品牌名稱｜品牌資料庫」試算表。擁有者是你，除非你主動分享，小m總管團隊無法開啟。</li>
+<li><b>連線金鑰與權杖：</b>你在「連線設定」填寫的 Facebook、Instagram、Threads、LINE 權杖或 AI 金鑰，會存在你品牌資料庫中隱藏且受保護的「🔒連線金鑰」分頁。只有品牌擁有者可以修改，團隊成員可使用但不能更改，小m總管團隊看不到。</li>
+<li><b>你建立的檔案：</b>貼文圖片、問卷、交付文件等，都建立在你自己的雲端硬碟。</li>
+</ul>
+
+<h2>2. 小m總管會保存哪些資料</h2>
+<p>為了讓入口頁顯示你的品牌、判斷誰能進入哪個品牌，系統會在小m總管的設定中保存以下資料：</p>
+<ul>
+<li>品牌名稱、品牌代號、品牌資料庫試算表的 ID</li>
+<li>品牌擁有者與成員的 Email</li>
+<li>你選擇開啟的功能，以及刪除品牌用的驗證碼（只存加密雜湊，不存原文）</li>
+<li>在官網填寫「免費試用」時留下的 Email 與品牌名稱</li>
+</ul>
+<p class="mute">這些資料不包含你的廣告數據、貼文內容、顧客訊息或連線金鑰。</p>
+
+<h2>3. 為什麼需要這些 Google 權限</h2>
+<p>小m總管會以「你的 Google 帳號」執行，所以第一次使用時 Google 會請你授權。各項權限的用途如下：</p>
+<table>
+<tr><th>權限</th><th>用途</th></tr>
+<tr><td>查看你的 Google 帳戶 Email</td><td>辨識登入者，判斷你能進入哪些品牌</td></tr>
+<tr><td>Google 試算表</td><td>建立並讀寫你的品牌資料庫（廣告數據、貼文排程、抽獎紀錄等）</td></tr>
+<tr><td>Google 雲端硬碟</td><td>儲存貼文圖片、問卷封面、交付文件，以及讀取你指定的報表資料夾</td></tr>
+<tr><td>Google 表單</td><td>建立與管理你的問卷</td></tr>
+<tr><td>Google 文件</td><td>匯入你的品牌介紹文件、產生交付文件</td></tr>
+<tr><td>以你的名義寄送 Email</td><td>寄送你設定的通知（例如顧客久候提醒）。小m總管<b>不會讀取</b>你的信件</td></tr>
+<tr><td>連線至外部服務</td><td>串接你授權的 Facebook、Instagram、Threads、LINE、Google Gemini AI 與 n8n</td></tr>
+<tr><td>在你不在時執行</td><td>執行你開啟的排程發文與每日自動同步</td></tr>
+</table>
+<p class="mute">我們正在把「Google 雲端硬碟」權限縮減為「只存取小m總管建立或你指定的檔案」，完成後會更新這份說明。</p>
+
+<h2>4. 第三方服務</h2>
+<p>當你使用 AI 文案、AI 生圖、市場情報等功能時，你輸入的內容與品牌檔案摘要會傳送給 Google Gemini 產生結果；發文、讀取成效、LINE 回覆則會透過 Meta 與 LINE 的官方 API 進行。這些服務依各自的隱私權政策處理資料。</p>
+
+<h2>5. 我們不會做的事</h2>
+<ul>
+<li>不販售、出租或交換你的資料</li>
+<li>不把你的資料用於廣告投放或訓練自己的模型</li>
+<li>不讀取你的 Gmail 信件</li>
+<li>不在你沒有操作、也沒有開啟排程或自動回覆的情況下，代你發文或傳訊息</li>
+</ul>
+
+<h2>6. 你可以怎麼管理自己的資料</h2>
+<ul>
+<li><b>刪除品牌：</b>到小m總管入口頁「品牌設定 → 刪除品牌」，輸入驗證碼即可刪除；品牌資料庫試算表會移到你雲端硬碟的垃圾桶。</li>
+<li><b>撤銷授權：</b>隨時到 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google 帳戶的第三方存取權</a> 移除小m總管。</li>
+<li><b>移除連線：</b>在「連線設定」清除權杖，或直接到 Meta、LINE 後台撤銷。</li>
+</ul>
+
+<h2>7. 透明說明</h2>
+<p>小m總管的程式由小m總管團隊維護，並在 Google Apps Script 上以你授權的權限執行。我們會限制能修改正式版程式的人員，並持續縮減不必要的權限。若政策有重大變更，會更新本頁並註明日期。</p>
+
+<h2>8. 聯絡我們</h2>
+<p>對隱私權有任何問題，歡迎來信：<a href="mailto:ann53065@gmail.com">ann53065@gmail.com</a></p>
+</article>
+</main>
+<footer>© 2026 小m總管 · <a href="./">回首頁</a></footer>
+</body>
+</html>
