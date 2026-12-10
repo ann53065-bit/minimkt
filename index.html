@@ -391,7 +391,8 @@ form.addEventListener('submit',e=>{e.preventDefault();const em=form.email.value.
  if(!/^\S+@\S+\.\S+$/.test(em)){ok.style.color='#d9534f';ok.textContent='請輸入有效的 Email。';form.email.focus();return}
  ok.style.color='';ok.textContent='已收到！正在帶你前往小m總管…';
  const btn=form.querySelector('button[type="submit"]');if(btn)btn.disabled=true;
- const go=()=>{location.href='https://script.google.com/macros/s/AKfycbwL1paMIVwuXLBYoFn3nP3xxmL6zZdV8UQG7N4ho4tygMd3Mn8PuVZ1D5Cf27Sqhgbw/exec?from=web'};
+ const tk=btoa(unescape(encodeURIComponent(em.toLowerCase()))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const go=()=>{location.href='https://script.google.com/macros/s/AKfycbwL1paMIVwuXLBYoFn3nP3xxmL6zZdV8UQG7N4ho4tygMd3Mn8PuVZ1D5Cf27Sqhgbw/exec?from=web#t='+tk};
  const q=new URLSearchParams({lead:'1',email:em,co:form.co.value.trim(),src:'官網',hp:form.hp?form.hp.value:''});
  const save=fetch('https://script.google.com/macros/s/AKfycbyQv40cZ911pARVqrynIGnEAcj-H7dgDQBnP3FiZwFILhHZHwh1aQJdLN9EsTcqlugV/exec?'+q,{mode:'no-cors',keepalive:true}).catch(()=>{});
  Promise.race([save,new Promise(r=>setTimeout(r,600))]).then(go)});
